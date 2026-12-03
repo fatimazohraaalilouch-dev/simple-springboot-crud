@@ -1,0 +1,14 @@
+pipeline {
+    agent any
+    stages {
+        stage('Checkout') {
+            steps { checkout scm }
+        }
+        stage('Test') {
+            steps { sh 'mvn -B clean test' }
+        }
+    }
+    post {
+        always { junit 'target/surefire-reports/*.xml' }
+    }
+}
